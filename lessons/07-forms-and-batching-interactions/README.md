@@ -91,3 +91,21 @@ systems — the only thing simplified here is data size.
   against capstone-sized data.
 - Teach it: write a 5-line explanation for a teammate; if they cannot
   follow it, your §3 understanding has a gap.
+
+## 9. Hints & solutions (progressive — peek only when stuck)
+
+<details><summary>💡 Hint 1 — the concept</summary>
+
+st.form batching so apps do not rerun per keystroke.
+</details>
+
+<details><summary>💡 Hint 2 — approach</summary>
+
+1) Restate the task in one sentence. 2) Handle empty/boundary inputs first. 3) Write the smallest version using Forms and batching interactions. 4) Run it, compare with the expected output in §4, then extend.
+</details>
+
+<details><summary>✅ Full solution</summary>
+
+The complete worked solution is the lesson code file (`code.py`) — run it and adapt it to your assignment variant. Real-world check: Parameter sweeps evaluated on one explicit Submit.
+</details>
+

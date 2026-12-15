@@ -14,3 +14,7 @@ jobs:
           python-version: "3.12"
       - run: pip install pytest
       - run: python -m pytest tests/ -q
+      - name: Run every Python lesson example
+        run: |
+          for f in lessons/*/code.py practice/*.py; do [ -f "$f" ] || continue; echo "== $f"; timeout 30 python3 "$f" > /dev/null || { echo "FAILED: $f"; exit 1; }; done
+          echo "all Python lesson examples ran OK"

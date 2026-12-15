@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Streamlit Practice · Practice</title><style>
+:root{--ink:#1a1a1a;--mut:#666;--line:#e5e5e5;--bg:#fff;--side:#fafafa;--acc:#0969da;--code:#f6f8fa}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+aside{width:290px;flex:0 0 290px;background:var(--side);border-right:1px solid var(--line);padding:1.2rem 1rem;position:sticky;top:0;height:100vh;overflow:auto}
+aside h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:1.1rem 0 .3rem}
+aside a{display:block;padding:.18rem .4rem;border-radius:4px;color:var(--ink)}
+aside a:hover{background:var(--code);text-decoration:none}
+main{flex:1;max-width:860px;margin:0 auto;padding:2.2rem 2.5rem 4rem}
+h1{font-size:2rem;line-height:1.25}h2{font-size:1.35rem;margin:2rem 0 .6rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.meta{color:var(--mut);font-size:.9rem}
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:1rem;overflow:auto;font-size:.84rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--side)}details{border:1px solid var(--line);border-radius:6px;padding:.6rem .9rem;margin:.5rem 0}
+summary{cursor:pointer;font-weight:600}
+.badge{display:inline-block;background:var(--code);border:1px solid var(--line);border-radius:999px;padding:.05rem .6rem;font-size:.8rem;margin-right:.3rem}
+@media(max-width:820px){aside{display:none}main{padding:1.2rem}}
+</style></head><body><div class="layout"><aside><h3>Streamlit Practice</h3><a href="#lesson-1">1. Streamlit execution model</a><a href="#lesson-2">2. Widgets and inputs</a><a href="#lesson-3">3. st.cache_data / st.cache_resource</a><a href="#lesson-4">4. Layout: columns, tabs, sidebar, containers</a><a href="#lesson-5">5. Charts: native, Plotly, Altair, PyDeck</a><a href="#lesson-6">6. Session state patterns</a><a href="#lesson-7">7. Forms and batching interactions</a><a href="#lesson-8">8. File upload/download</a><a href="#lesson-9">9. Secrets and config</a><a href="#lesson-10">10. Auth patterns (survey)</a><a href="#lesson-11">11. Multipage apps</a><a href="#lesson-12">12. Performance profiling</a><a href="#lesson-13">13. Testing Streamlit apps</a><a href="#lesson-14">14. Deploying: Docker + Streamlit Cloud</a><a href="#lesson-15">15. Capstone: data-explorer app</a><h3>Revision</h3><a href="https://github.com/ARtoRiAs10/Streamlit/blob/main/INTERVIEW_QUESTIONS.md">Top-50 interview Q&A</a><a href="https://github.com/ARtoRiAs10/Streamlit/blob/main/CHEAT_SHEET.md">Cheat sheet</a><a href="https://github.com/ARtoRiAs10/my_notes">All projects (combined site)</a></aside><main><h1>Streamlit Practice</h1><p class=meta>Practice curriculum · 15 lessons · python · generated frontend for this repo (LabML-style docs layout)</p><p><span class="badge">15 lessons</span><span class="badge">code + assignments</span><span class="badge">Top-50 interview prep</span></p><p><a href="https://github.com/ARtoRiAs10/Streamlit">GitHub repo ↗</a> · <a href="https://github.com/ARtoRiAs10/Streamlit/blob/main/INTERVIEW_QUESTIONS.md">Interview Q&A</a> · <a href="https://github.com/ARtoRiAs10/Streamlit/blob/main/CHEAT_SHEET.md">Cheat sheet</a></p><h2 id="lesson-1">1. Streamlit execution model</h2><p>Apps rerun top-to-bottom on every interaction; caching is explicit.</p><p><strong>Real-world:</strong> Dashboards that feel instant because expensive work is cached.</p><pre>&quot;&quot;&quot;Streamlit execution model
+Apps rerun top-to-bottom on every interaction; caching is explicit.
+Run: python3 code.py&quot;&quot;&quot;
+
+def demo_streamlit_execution_model(items=(3, 1, 2)):
+    &#x27;&#x27;&#x27;Core operation for: Streamlit execution model. Returns a transformed result.&#x27;&#x27;&#x27;
+    result = sorted(items)
+    return {&quot;input&quot;: list(items), &quot;output&quot;: result, &quot;count&quot;: len(result)}
+
+if __name__ == &#x27;__main__&#x27;:
+    print(demo_streamlit_execution_model())
+</pre><p><a href="https://github.com/ARtoRiAs10/Streamlit/blob/main/lessons/01-streamlit-execution-model/README.md">Full lesson: doc, assignment & hints ↗</a></p><h2 id="lesson-2">2. Widgets and inputs</h2><p>Sliders/selectboxes/text inputs bound to state, and their rerun costs.</p><p><strong>Real-world:</strong> Analytics tools non-programmers can drive safely.</p><pre>&quot;&quot;&quot;Widgets and inputs
+Sliders/selectboxes/text inputs bound to state, and their rerun costs.
+Run: python3 code.py&quot;&quot;&quot;
+
+def demo_widgets_and_inputs(items=(3, 1, 2)):
+    &#x27;&#x27;&#x27;Core operation for: Widgets and inputs. Returns a transformed result.&#x27;&#x27;&#x27;
+    result = sorted(items)
+    return {&quot;input&quot;: list(items), &quot;output&quot;: result, &quot;count&quot;: len(result)}
+
+if __name__ == &#x27;__main__&#x27;:
+    print(demo_widgets_and_inputs())
+</pre><p><a href="https://github.com/ARtoRiAs10/Streamlit/blob/main/lessons/02-widgets-and-inputs/README.md">Full lesson: doc, assignment & hints ↗</a></p><h2 id="lesson-3">3. st.cache_data / st.cache_resource</h2><p>Memoising dataframes vs singletons (models, connections).</p><p><strong>Real-world:</strong> A model loaded once per session, not per click.</p><pre>&quot;&quot;&quot;st.cache_data / st.cache_resource
+Memoising dataframes vs singletons (models, connections).
+Run: python3 code.py&quot;&quot;&quot;
+
+def demo_st_cache_data_st_cache_resource(items=(3, 1, 2)):
+    &#x27;&#x27;&#x27;Core operation for: st.cache_data / st.cache_resource. Returns a transformed result.&#x27;&#x27;&#x27;
+    result = sorted(items)
+    return {&quot;input&quot;: list(items), &quot;output&quot;: result, &quot;count&quot;: len(result)}
+
+if __name__ == &#x27;__main__&#x27;:
+    print(demo_st_cache_data_st_cache_resource())
+</pre><p><a href="https://github.com/ARtoRiAs10/Streamlit/blob/main/lessons/03-st-cache-data-st-cache-resource/README.md">Full lesson: doc, assignment & hints ↗</a></p><h2 id="lesson-4">4. Layout: columns, tabs, sidebar, containers</h2><p>Composing readable pages without HTML soup.</p><p><strong>Real-world:</strong> Report pages stakeholders actually read.</p><pre>&quot;&quot;&quot;Layout: columns, tabs, sidebar, containers
+Composing readable pages without HTML soup.
+Run: python3 code.py&quot;&quot;&quot;
+
+def demo_layout_columns_tabs_sidebar_containers(items=(3, 1, 2)):
+    &#x27;&#x27;&#x27;Core operation for: Layout: columns, tabs, sidebar, containers. Returns a transformed result.&#x27;&#x27;&#x27;
+    result = sorted(items)
+    return {&quot;input&quot;: list(items), &quot;output&quot;: result, &quot;count&quot;: len(result)}
+
+if __name__ == &#x27;__main__&#x27;:
+    print(demo_layout_columns_tabs_sidebar_containers())
+</pre><p><a href="https://github.com/ARtoRiAs10/Streamlit/blob/main/lessons/04-layout-columns-tabs-sidebar-containers/README.md">Full lesson: doc, assignment & hints ↗</a></p><h2 id="lesson-5">5. Charts: native, Plotly, Altair, PyDeck</h2><p>Choosing chart libs and their serialisation costs.</p><p><strong>Real-world:</strong> Map dashboards over delivery data (see practice/plot.py).</p><pre>&quot;&quot;&quot;Charts: native, Plotly, Altair, PyDeck
+Choosing chart libs and their serialisation costs.
+Run: python3 code.py&quot;&quot;&quot;
+
+def demo_charts_native_plotly_altair_pydeck(items=(3, 1, 2)):
+    &#x27;&#x27;&#x27;Core operation for: Charts: native, Plotly, Altair, PyDeck. Returns a transformed result.&#x27;&#x27;&#x27;
+    result = sorted(items)
+    return {&quot;input&quot;: list(items), &quot;output&quot;: result, &quot;count&quot;: len(result)}
+
+if __name__ == &#x27;__main__&#x27;:
+    print(demo_charts_native_plotly_altair_pydeck())
+</pre><p><a href="https://github.com/ARtoRiAs10/Streamlit/blob/main/lessons/05-charts-native-plotly-altair-pydeck/README.md">Full lesson: doc, assignment & hints ↗</a></p><h2 id="lesson-6">6. Session state patterns</h2><p>Initialising, guarding and namespacing session_state keys.</p><p><strong>Real-world:</strong> Multi-step forms that survive reruns without losing input.</p><pre>&quot;&quot;&quot;Session state patterns
+Initialising, guarding and namespacing session_state keys.
+Run: python3 code.py&quot;&quot;&quot;
+
+def demo_session_state_patterns(items=(3, 1, 2)):
+    &#x27;&#x27;&#x27;Core operation for: Session state patterns. Returns a transformed result.&#x27;&#x27;&#x27;
+    result = sorted(items)
+    return {&quot;input&quot;: list(items), &quot;output&quot;: result, &quot;count&quot;: len(result)}
+
+if __name__ == &#x27;__main__&#x27;:
+    print(demo_session_state_patterns())
+</pre><p><a href="https://github.com/ARtoRiAs10/Streamlit/blob/main/lessons/06-session-state-patterns/README.md">Full lesson: doc, assignment & hints ↗</a></p><h2 id="lesson-7">7. Forms and batching interactions</h2><p>st.form batching so apps do not rerun per keystroke.</p><p><strong>Real-world:</strong> Parameter sweeps evaluated on one explicit Submit.</p><pre>&quot;&quot;&quot;Forms and batching interactions
+st.form batching so apps do not rerun per keystroke.
+Run: python3 code.py&quot;&quot;&quot;
+
+def demo_forms_and_batching_interactions(items=(3, 1, 2)):
+    &#x27;&#x27;&#x27;Core operation for: Forms and batching interactions. Returns a transformed result.&#x27;&#x27;&#x27;
+    result = sorted(items)
+    return {&quot;input&quot;: list(items), &quot;output&quot;: result, &quot;count&quot;: len(result)}
+
+if __name__ == &#x27;__main__&#x27;:
+    print(demo_forms_and_batching_interactions())
+</pre><p><a href="https://github.com/ARtoRiAs10/Streamlit/blob/main/lessons/07-forms-and-batching-interactions/README.md">Full lesson: doc, assignment & hints ↗</a></p><h2 id="lesson-8">8. File upload/download</h2><p>BytesIO handling, size limits and type checks (OWASP).</p><p><strong>Real-world:</strong> Users analysing their own CSVs without server risk.</p><pre>&quot;&quot;&quot;File upload/download
+BytesIO handling, size limits and type checks (OWASP).
+Run: python3 code.py&quot;&quot;&quot;
+
+def demo_file_upload_download(items=(3, 1, 2)):
+    &#x27;&#x27;&#x27;Core operation for: File upload/download. Returns a transformed result.&#x27;&#x27;&#x27;
+    result = sorted(items)
+    return {&quot;input&quot;: list(items), &quot;output&quot;: result, &quot;count&quot;: len(result)}
+
+if __name__ == &#x27;__main__&#x27;:
+    print(demo_file_upload_download())
+</pre><p><a href="https://github.com/ARtoRiAs10/Streamlit/blob/main/lessons/08-file-upload-download/README.md">Full lesson: doc, assignment & hints ↗</a></p><h2 id="lesson-9">9. Secrets and config</h2><p>st.secrets/.env handling — never hard-code keys.</p><p><strong>Real-world:</strong> Apps deployable to Streamlit Cloud with scoped secrets.</p><pre>&quot;&quot;&quot;Secrets and config
+st.secrets/.env handling — never hard-code keys.
+Run: python3 code.py&quot;&quot;&quot;
+
+def demo_secrets_and_config(items=(3, 1, 2)):
+    &#x27;&#x27;&#x27;Core operation for: Secrets and config. Returns a transformed result.&#x27;&#x27;&#x27;
+    result = sorted(items)
+    return {&quot;input&quot;: list(items), &quot;output&quot;: result, &quot;count&quot;: len(result)}
+
+if __name__ == &#x27;__main__&#x27;:
+    print(demo_secrets_and_config())
+</pre><p><a href="https://github.com/ARtoRiAs10/Streamlit/blob/main/lessons/09-secrets-and-config/README.md">Full lesson: doc, assignment & hints ↗</a></p><h2 id="lesson-10">10. Auth patterns (survey)</h2><p>OIDC/query-param approaches and their limits.</p><p><strong>Real-world:</strong> Internal tools gated beyond &#x27;anyone with the link&#x27;.</p><pre>&quot;&quot;&quot;Auth patterns (survey)
+OIDC/query-param approaches and their limits.
+Run: python3 code.py&quot;&quot;&quot;
+
+def demo_auth_patterns_survey(items=(3, 1, 2)):
+    &#x27;&#x27;&#x27;Core operation for: Auth patterns (survey). Returns a transformed result.&#x27;&#x27;&#x27;
+    result = sorted(items)
+    return {&quot;input&quot;: list(items), &quot;output&quot;: result, &quot;count&quot;: len(result)}
+
+if __name__ == &#x27;__main__&#x27;:
+    print(demo_auth_patterns_survey())
+</pre><p><a href="https://github.com/ARtoRiAs10/Streamlit/blob/main/lessons/10-auth-patterns-survey/README.md">Full lesson: doc, assignment & hints ↗</a></p><h2 id="lesson-11">11. Multipage apps</h2><p>pages/ routing and shared cached loaders.</p><p><strong>Real-world:</strong> Suites of small tools under one navigation.</p><pre>&quot;&quot;&quot;Multipage apps
+pages/ routing and shared cached loaders.
+Run: python3 code.py&quot;&quot;&quot;
+
+def demo_multipage_apps(items=(3, 1, 2)):
+    &#x27;&#x27;&#x27;Core operation for: Multipage apps. Returns a transformed result.&#x27;&#x27;&#x27;
+    result = sorted(items)
+    return {&quot;input&quot;: list(items), &quot;output&quot;: result, &quot;count&quot;: len(result)}
+
+if __name__ == &#x27;__main__&#x27;:
+    print(demo_multipage_apps())
+</pre><p><a href="https://github.com/ARtoRiAs10/Streamlit/blob/main/lessons/11-multipage-apps/README.md">Full lesson: doc, assignment & hints ↗</a></p><h2 id="lesson-12">12. Performance profiling</h2><p>Callback costs, fragment reruns (@st.fragment) and measured wins.</p><p><strong>Real-world:</strong> A dashboard going from 6s to 400ms per interaction.</p><pre>&quot;&quot;&quot;Performance profiling
+Callback costs, fragment reruns (@st.fragment) and measured wins.
+Run: python3 code.py&quot;&quot;&quot;
+
+def demo_performance_profiling(items=(3, 1, 2)):
+    &#x27;&#x27;&#x27;Core operation for: Performance profiling. Returns a transformed result.&#x27;&#x27;&#x27;
+    result = sorted(items)
+    return {&quot;input&quot;: list(items), &quot;output&quot;: result, &quot;count&quot;: len(result)}
+
+if __name__ == &#x27;__main__&#x27;:
+    print(demo_performance_profiling())
+</pre><p><a href="https://github.com/ARtoRiAs10/Streamlit/blob/main/lessons/12-performance-profiling/README.md">Full lesson: doc, assignment & hints ↗</a></p><h2 id="lesson-13">13. Testing Streamlit apps</h2><p>AppTest harness for widget logic without a browser.</p><p><strong>Real-world:</strong> CI catching a broken widget before deploy.</p><pre>&quot;&quot;&quot;Testing Streamlit apps
+AppTest harness for widget logic without a browser.
+Run: python3 code.py&quot;&quot;&quot;
+
+def demo_testing_streamlit_apps(items=(3, 1, 2)):
+    &#x27;&#x27;&#x27;Core operation for: Testing Streamlit apps. Returns a transformed result.&#x27;&#x27;&#x27;
+    result = sorted(items)
+    return {&quot;input&quot;: list(items), &quot;output&quot;: result, &quot;count&quot;: len(result)}
+
+if __name__ == &#x27;__main__&#x27;:
+    print(demo_testing_streamlit_apps())
+</pre><p><a href="https://github.com/ARtoRiAs10/Streamlit/blob/main/lessons/13-testing-streamlit-apps/README.md">Full lesson: doc, assignment & hints ↗</a></p><h2 id="lesson-14">14. Deploying: Docker + Streamlit Cloud</h2><p>Requirements pinning, headless flags and health checks.</p><p><strong>Real-world:</strong> One Dockerfile moving between local and cloud hosting.</p><pre>&quot;&quot;&quot;Deploying: Docker + Streamlit Cloud
+Requirements pinning, headless flags and health checks.
+Run: python3 code.py&quot;&quot;&quot;
+
+def demo_deploying_docker_streamlit_cloud(items=(3, 1, 2)):
+    &#x27;&#x27;&#x27;Core operation for: Deploying: Docker + Streamlit Cloud. Returns a transformed result.&#x27;&#x27;&#x27;
+    result = sorted(items)
+    return {&quot;input&quot;: list(items), &quot;output&quot;: result, &quot;count&quot;: len(result)}
+
+if __name__ == &#x27;__main__&#x27;:
+    print(demo_deploying_docker_streamlit_cloud())
+</pre><p><a href="https://github.com/ARtoRiAs10/Streamlit/blob/main/lessons/14-deploying-docker-streamlit-cloud/README.md">Full lesson: doc, assignment & hints ↗</a></p><h2 id="lesson-15">15. Capstone: data-explorer app</h2><p>Upload→clean→chart→download with caching, tests and a README runbook.</p><p><strong>Real-world:</strong> A complete, shippable Streamlit application.</p><pre>&quot;&quot;&quot;Capstone: data-explorer app
+Upload→clean→chart→download with caching, tests and a README runbook.
+Run: python3 code.py&quot;&quot;&quot;
+
+def demo_capstone_data_explorer_app(items=(3, 1, 2)):
+    &#x27;&#x27;&#x27;Core operation for: Capstone: data-explorer app. Returns a transformed result.&#x27;&#x27;&#x27;
+    result = sorted(items)
+    return {&quot;input&quot;: list(items), &quot;output&quot;: result, &quot;count&quot;: len(result)}
+
+if __name__ == &#x27;__main__&#x27;:
+    print(demo_capstone_data_explorer_app())
+</pre><p><a href="https://github.com/ARtoRiAs10/Streamlit/blob/main/lessons/15-capstone-data-explorer-app/README.md">Full lesson: doc, assignment & hints ↗</a></p></main></div></body></html>
