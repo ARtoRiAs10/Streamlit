@@ -1,0 +1,127 @@
+{
+  "repo": "Streamlit",
+  "title": "Streamlit Practice",
+  "language": "python",
+  "topics": [
+    {
+      "index": 1,
+      "title": "Streamlit execution model",
+      "folder": "01-streamlit-execution-model",
+      "code": "code.py",
+      "explanation": "Apps rerun top-to-bottom on every interaction; caching is explicit.",
+      "real_world": "Dashboards that feel instant because expensive work is cached."
+    },
+    {
+      "index": 2,
+      "title": "Widgets and inputs",
+      "folder": "02-widgets-and-inputs",
+      "code": "code.py",
+      "explanation": "Sliders/selectboxes/text inputs bound to state, and their rerun costs.",
+      "real_world": "Analytics tools non-programmers can drive safely."
+    },
+    {
+      "index": 3,
+      "title": "st.cache_data / st.cache_resource",
+      "folder": "03-st-cache-data-st-cache-resource",
+      "code": "code.py",
+      "explanation": "Memoising dataframes vs singletons (models, connections).",
+      "real_world": "A model loaded once per session, not per click."
+    },
+    {
+      "index": 4,
+      "title": "Layout: columns, tabs, sidebar, containers",
+      "folder": "04-layout-columns-tabs-sidebar-containers",
+      "code": "code.py",
+      "explanation": "Composing readable pages without HTML soup.",
+      "real_world": "Report pages stakeholders actually read."
+    },
+    {
+      "index": 5,
+      "title": "Charts: native, Plotly, Altair, PyDeck",
+      "folder": "05-charts-native-plotly-altair-pydeck",
+      "code": "code.py",
+      "explanation": "Choosing chart libs and their serialisation costs.",
+      "real_world": "Map dashboards over delivery data (see practice/plot.py)."
+    },
+    {
+      "index": 6,
+      "title": "Session state patterns",
+      "folder": "06-session-state-patterns",
+      "code": "code.py",
+      "explanation": "Initialising, guarding and namespacing session_state keys.",
+      "real_world": "Multi-step forms that survive reruns without losing input."
+    },
+    {
+      "index": 7,
+      "title": "Forms and batching interactions",
+      "folder": "07-forms-and-batching-interactions",
+      "code": "code.py",
+      "explanation": "st.form batching so apps do not rerun per keystroke.",
+      "real_world": "Parameter sweeps evaluated on one explicit Submit."
+    },
+    {
+      "index": 8,
+      "title": "File upload/download",
+      "folder": "08-file-upload-download",
+      "code": "code.py",
+      "explanation": "BytesIO handling, size limits and type checks (OWASP).",
+      "real_world": "Users analysing their own CSVs without server risk."
+    },
+    {
+      "index": 9,
+      "title": "Secrets and config",
+      "folder": "09-secrets-and-config",
+      "code": "code.py",
+      "explanation": "st.secrets/.env handling \u2014 never hard-code keys.",
+      "real_world": "Apps deployable to Streamlit Cloud with scoped secrets."
+    },
+    {
+      "index": 10,
+      "title": "Auth patterns (survey)",
+      "folder": "10-auth-patterns-survey",
+      "code": "code.py",
+      "explanation": "OIDC/query-param approaches and their limits.",
+      "real_world": "Internal tools gated beyond 'anyone with the link'."
+    },
+    {
+      "index": 11,
+      "title": "Multipage apps",
+      "folder": "11-multipage-apps",
+      "code": "code.py",
+      "explanation": "pages/ routing and shared cached loaders.",
+      "real_world": "Suites of small tools under one navigation."
+    },
+    {
+      "index": 12,
+      "title": "Performance profiling",
+      "folder": "12-performance-profiling",
+      "code": "code.py",
+      "explanation": "Callback costs, fragment reruns (@st.fragment) and measured wins.",
+      "real_world": "A dashboard going from 6s to 400ms per interaction."
+    },
+    {
+      "index": 13,
+      "title": "Testing Streamlit apps",
+      "folder": "13-testing-streamlit-apps",
+      "code": "code.py",
+      "explanation": "AppTest harness for widget logic without a browser.",
+      "real_world": "CI catching a broken widget before deploy."
+    },
+    {
+      "index": 14,
+      "title": "Deploying: Docker + Streamlit Cloud",
+      "folder": "14-deploying-docker-streamlit-cloud",
+      "code": "code.py",
+      "explanation": "Requirements pinning, headless flags and health checks.",
+      "real_world": "One Dockerfile moving between local and cloud hosting."
+    },
+    {
+      "index": 15,
+      "title": "Capstone: data-explorer app",
+      "folder": "15-capstone-data-explorer-app",
+      "code": "code.py",
+      "explanation": "Upload\u2192clean\u2192chart\u2192download with caching, tests and a README runbook.",
+      "real_world": "A complete, shippable Streamlit application."
+    }
+  ]
+}
